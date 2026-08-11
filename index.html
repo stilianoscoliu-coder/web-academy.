@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Academy - Testet</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+<meta name="google-site-verification" content="xdQCMeAc6wegWwObBsRKZZNyhwM2ggQAeRB42C1uRkU" />
+        <div class="logo">
+            <span>&lt;/&gt;</span> Web Academy
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#tests">Testet</a>
+            <a href="#about">Rreth Kursit</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🎓 Kursi i Web Development
+            </div>
+
+            <h1>
+                Testo njohuritë e tua në
+                <span>Web Development</span>
+            </h1>
+
+            <p>
+                Zgjidh një nga testet dhe kontrollo sa mirë i njeh
+                HTML, CSS dhe JavaScript.
+            </p>
+
+            <a href="#tests" class="hero-btn">
+                Fillo testet ↓
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- TESTS -->
+    <section id="tests" class="tests-section">
+
+        <div class="section-title">
+
+            <span>TESTET</span>
+
+            <h2>Zgjidh testin</h2>
+
+            <p>
+                Çdo test përmban pyetje nga temat kryesore të kursit.
+            </p>
+
+        </div>
+
+
+        <div class="test-cards">
+
+            <!-- HTML -->
+            <div class="test-card html-card">
+
+                <div class="test-icon">
+                    &lt;/&gt;
+                </div>
+
+                <h3>HTML Test</h3>
+
+                <p>
+                    Testo njohuritë e tua për strukturën,
+                    elementet, formularët, tabelat dhe HTML semantic.
+                </p>
+
+                <div class="test-info">
+                    <span>📝 20 Pyetje</span>
+                    <span>⏱️ 20 Min</span>
+                </div>
+
+                <button onclick="startTest('html')" class="test-btn html-btn">
+                    Fillo HTML Test
+                </button>
+
+            </div>
+
+
+            <!-- CSS -->
+            <div class="test-card css-card">
+
+                <div class="test-icon">
+                    #
+                </div>
+
+                <h3>CSS Test</h3>
+
+                <p>
+                    Testo njohuritë për selectors, Box Model,
+                    Flexbox, Grid, responsive design dhe animations.
+                </p>
+
+                <div class="test-info">
+                    <span>📝 20 Pyetje</span>
+                    <span>⏱️ 20 Min</span>
+                </div>
+
+                <button onclick="startTest('css')" class="test-btn css-btn">
+                    Fillo CSS Test
+                </button>
+
+            </div>
+
+
+            <!-- JAVASCRIPT -->
+            <div class="test-card js-card">
+
+                <div class="test-icon">
+                    JS
+                </div>
+
+                <h3>JavaScript Test</h3>
+
+                <p>
+                    Testo njohuritë për variables, conditions,
+                    loops, functions, arrays, objects dhe DOM.
+                </p>
+
+                <div class="test-info">
+                    <span>📝 20 Pyetje</span>
+                    <span>⏱️ 20 Min</span>
+                </div>
+
+                <button onclick="startTest('js')" class="test-btn js-btn">
+                    Fillo JavaScript Test
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUIZ AREA -->
+
+    <section id="quiz-section" class="quiz-section hidden">
+
+        <div class="quiz-container">
+
+            <div class="quiz-top">
+
+                <button onclick="exitQuiz()" class="exit-btn">
+                    ← Dil nga testi
+                </button>
+
+                <div id="timer">
+                    ⏱️ 20:00
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-area">
+
+                <div class="progress-info">
+                    <span id="question-number">
+                        Pyetja 1 / 20
+                    </span>
+
+                    <span id="progress-percent">
+                        0%
+                    </span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progress"></div>
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION -->
+
+            <div class="question-box">
+
+                <div id="category-label">
+                    HTML
+                </div>
+
+                <h2 id="question">
+                    Pyetja këtu
+                </h2>
+
+                <div id="answers"></div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="quiz-navigation">
+
+                <button
+                    id="prev-btn"
+                    onclick="previousQuestion()"
+                    class="secondary-btn">
+                    ← Para
+                </button>
+
+                <button
+                    id="next-btn"
+                    onclick="nextQuestion()"
+                    class="primary-btn">
+                    Tjetër →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULT -->
+
+    <section id="result-section" class="result-section hidden">
+
+        <div class="result-card">
+
+            <div class="result-icon">
+                🏆
+            </div>
+
+            <h2>Testi përfundoi!</h2>
+
+            <p id="result-message">
+                Rezultati yt:
+            </p>
+
+            <div class="score-circle">
+
+                <span id="score">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="score-details">
+
+                <div>
+                    <strong id="correct">
+                        0
+                    </strong>
+
+                    <span>Të sakta</span>
+                </div>
+
+                <div>
+                    <strong id="wrong">
+                        0
+                    </strong>
+
+                    <span>Të gabuara</span>
+                </div>
+
+                <div>
+                    <strong id="total">
+                        20
+                    </strong>
+
+                    <span>Pyetje</span>
+                </div>
+
+            </div>
+
+            <div class="result-buttons">
+
+                <button
+                    onclick="restartTest()"
+                    class="primary-btn">
+                    🔄 Provo përsëri
+                </button>
+
+                <button
+                    onclick="goHome()"
+                    class="secondary-btn">
+                    🏠 Kthehu te testet
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about" class="about-section">
+
+        <div class="section-title">
+
+            <span>WEB ACADEMY</span>
+
+            <h2>Çfarë mëson në kurs?</h2>
+
+        </div>
+
+        <div class="about-grid">
+
+            <div>
+                <h3>HTML</h3>
+                <p>
+                    Mëson strukturën e faqeve web dhe elementet
+                    kryesore HTML.
+                </p>
+            </div>
+
+            <div>
+                <h3>CSS</h3>
+                <p>
+                    Mëson si të dizajnosh dhe të bësh responsive
+                    një faqe web.
+                </p>
+            </div>
+
+            <div>
+                <h3>JavaScript</h3>
+                <p>
+                    Mëson programimin, interaktivitetin dhe
+                    funksionalitetet e faqeve web.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="logo">
+            <span>&lt;/&gt;</span> Web Academy
+        </div>
+
+        <p>
+            © 2026 Web Academy. Të gjitha të drejtat e rezervuara.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
